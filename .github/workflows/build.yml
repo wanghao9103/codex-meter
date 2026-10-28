@@ -1,0 +1,30 @@
+name: Desktop packages
+on: [workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-22.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - if: runner.os == 'Linux'
+        run: npm run dist:linux
+      - if: runner.os == 'Windows'
+        run: npm run dist:win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Codex-Meter-${{ runner.os }}
+          path: |
+            release/*.deb
+            release/*.tar.gz
+            release/*.exe
+            release/*.zip

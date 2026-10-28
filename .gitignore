@@ -1,0 +1,24 @@
+node_modules/
+release/
+.local/
+*.log
+.codex/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store
+Thumbs.db
+__pycache__/
+
+# Local design iterations, reference images and runtime reports.
+design-qa.md
+designs/
+docs/*.json
+docs/VERIFICATION.md
+docs/design-*
+docs/screenshots/*
+!docs/screenshots/widget-selected.png

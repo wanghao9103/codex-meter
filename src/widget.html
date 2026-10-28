@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>Codex Meter · 悬浮额度</title><link rel="stylesheet" href="widget.css">
+</head>
+<body>
+  <main class="quota-widget" tabindex="0" role="region" aria-label="Codex 剩余额度；回车查看详情，Shift+F10 打开菜单" title="按住任意位置拖动 · 右键打开菜单 · 双击查看详情">
+    <div class="readings">
+      <section class="quota-group" id="short-group" hidden>
+        <div class="quota-head"><span class="label" id="short-label">短期剩余</span><strong id="short-value">—</strong></div>
+        <div class="reset-line" id="short-reset">正在同步</div>
+        <div class="quota-bar" id="short-bar" role="progressbar" aria-label="短周期剩余额度" aria-valuemin="0" aria-valuemax="100"><div class="quota-fill" id="short-fill"></div></div>
+      </section>
+      <section class="quota-group" id="weekly-group" hidden>
+        <div class="quota-head"><span class="label">周剩余</span><strong id="weekly-value">—</strong></div>
+        <div class="reset-line" id="reset">正在同步</div>
+        <div class="quota-bar" id="weekly-bar" role="progressbar" aria-label="周剩余额度" aria-valuemin="0" aria-valuemax="100"><div class="quota-fill" id="weekly-fill"></div></div>
+      </section>
+      <div id="empty-state" role="status"><div id="empty-title">正在连接</div><div id="empty-hint">正在读取 Codex 额度</div></div>
+    </div>
+  </main>
+  <script src="widget.js"></script>
+</body>
+</html>

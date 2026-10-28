@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Codex Meter</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="../assets/icon.png" alt="" width="38" height="38"><div><strong>Codex Meter</strong><span>用量有数，专注写代码</span></div></div>
+    <div class="header-actions"><span id="plan" class="pill">等待连接</span><button id="settings-open" class="icon-button" title="设置" aria-label="打开设置">⚙</button></div>
+  </header>
+  <main>
+    <section class="heading"><div><div class="eyebrow">USAGE OVERVIEW</div><h1>额度一目了然<span class="title-dot">.</span></h1><p>查看已用比例，以及下一次重新出发的时间。</p></div><button id="refresh" class="primary"><span id="refresh-icon">↻</span> <span id="refresh-label">立即刷新</span></button></section>
+    <div class="status-row"><span class="connection"><i id="status-dot"></i><span id="status">正在连接 Codex</span></span><label id="bucket-label" hidden>额度池 <select id="bucket"></select></label><span id="updated">还没有同步记录</span></div>
+    <div id="error" class="notice error" role="alert" hidden></div>
+    <div id="restriction" class="notice warning" hidden>服务端报告当前使用受限；具体原因请在 Codex 中查看。</div>
+    <section id="cards" class="cards" aria-label="额度窗口"></section>
+    <section class="info-strip"><div class="info-icon">i</div><div><strong>额度周期以账号实际返回为准</strong><p>常见短周期为 5 小时，并非每天零点重置。未返回的额度显示为“未提供”。</p></div></section>
+    <section class="background-card"><div class="background-icon">◉</div><div><strong>桌面小胶囊，随时看一眼</strong><p id="tray-description">关闭详细面板后，悬浮窗继续显示额度并自动刷新。</p><button id="enable-tray" class="text-button" hidden>启用 Ubuntu 系统托盘</button></div><button id="hide" class="secondary">回到悬浮窗 <span>↘</span></button></section>
+    <footer><span><span class="tiny-dot"></span> 通过本机 Codex 同步 · <span id="interval">每 60 秒刷新</span></span><span id="timezone"></span></footer>
+  </main>
+  <dialog id="settings-dialog">
+    <form id="settings-form">
+      <div class="dialog-heading"><div><div class="eyebrow">PREFERENCES</div><h2>按你的习惯运行</h2></div><button type="button" id="settings-close" class="icon-button" aria-label="关闭设置">×</button></div>
+      <label class="field">自动刷新间隔<select id="refresh-seconds"><option value="30">30 秒</option><option value="60">1 分钟</option><option value="120">2 分钟</option><option value="300">5 分钟</option></select></label>
+      <div class="help-box"><strong>悬浮工具窗始终显示</strong><p>启动后自动出现在屏幕右上角，保持置顶。拖动胶囊移动，右键打开菜单。关闭此面板会回到悬浮窗。</p></div>
+      <label class="field">Codex 程序路径<span class="path-field"><input id="codex-path" type="text" placeholder="留空自动查找"><button type="button" id="choose" class="secondary">选择文件</button></span><small>Windows 选择 codex.exe；Ubuntu 选择 codex。修改路径后重新读取账号。</small></label>
+      <div class="help-box"><strong>使用你已经登录的 Codex 账号</strong><p>先在 Codex 或 Codex CLI 中使用 ChatGPT 登录。此工具只读取额度，不发起模型对话。</p><button id="help" type="button" class="text-button">查看 Codex CLI 安装说明 ↗</button><p id="detected-path" class="detected"></p></div>
+      <p id="settings-error" role="alert" hidden></p>
+      <div class="dialog-footer"><span id="version">Codex Meter</span><button class="primary" id="save" type="submit">保存设置</button></div>
+    </form>
+  </dialog>
+  <script src="renderer.js"></script>
+</body>
+</html>

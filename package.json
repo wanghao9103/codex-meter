@@ -1,0 +1,78 @@
+{
+  "name": "codex-meter",
+  "version": "0.2.4",
+  "description": "Codex quota monitor with reset countdowns and a system tray",
+  "author": "Codex Meter contributors",
+  "license": "MIT",
+  "homepage": "https://github.com/wanghao9103/codex-meter#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wanghao9103/codex-meter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wanghao9103/codex-meter/issues"
+  },
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "node scripts/start.cjs",
+    "test": "node --test test/*.test.cjs",
+    "test:desktop": "node scripts/widget-smoke.cjs",
+    "check:live": "node scripts/check-live.cjs",
+    "dist:linux": "umask 022 && electron-builder --linux deb --x64 && node scripts/archive-linux.cjs",
+    "dist:win": "electron-builder --win nsis zip --x64"
+  },
+  "devDependencies": {
+    "electron": "45.1.0",
+    "electron-builder": "26.18.0",
+    "playwright": "1.58.2"
+  },
+  "build": {
+    "appId": "io.codexmeter.desktop",
+    "productName": "Codex Meter",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "afterPack": "scripts/after-pack.cjs",
+    "extraResources": [
+      {
+        "from": "README.md",
+        "to": "README.md"
+      }
+    ],
+    "artifactName": "Codex-Meter-${version}-${os}-${arch}.${ext}",
+    "linux": {
+      "icon": "assets/icon.png",
+      "category": "Utility",
+      "executableName": "codex-meter",
+      "desktop": {
+        "entry": {
+          "Name": "Codex Meter",
+          "Comment": "Codex 额度与重置时间",
+          "StartupWMClass": "codex-meter"
+        }
+      }
+    },
+    "deb": {
+      "maintainer": "Codex Meter contributors <noreply@example.com>"
+    },
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        "nsis",
+        "zip"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  }
+}

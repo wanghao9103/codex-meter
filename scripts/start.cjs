@@ -1,0 +1,10 @@
+'use strict';
+const { spawn } = require('node:child_process');
+const path = require('node:path');
+const env = { ...process.env };
+delete env.ELECTRON_RUN_AS_NODE;
+const args = [path.resolve(__dirname, '..')];
+if (process.platform === 'linux' && process.env.DISPLAY) args.push('--ozone-platform=x11');
+const child = spawn(require('electron'), args, { env, stdio: 'inherit' });
+child.on('exit', code => { process.exitCode = code || 0; });
+child.on('error', error => { console.error(error.message); process.exitCode = 1; });
