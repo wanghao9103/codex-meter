@@ -51,7 +51,7 @@ async function findCodex(custom = '') {
   throw new MeterError('NOT_FOUND', '未找到 Codex。请安装 Codex CLI 并登录，或在设置中选择 Codex 程序。');
 }
 
-function readQuota(command, { signal, timeoutMs = 30000, args = ['app-server', '--listen', 'stdio://'] } = {}) {
+function readQuota(command, { signal, onAccount, timeoutMs = 30000, args = ['app-server', '--listen', 'stdio://'] } = {}) {
   return new Promise((resolve, reject) => {
     const env = { ...process.env };
     // Electron-as-Node is only needed by the isolated smoke fixture, never by Codex.
@@ -103,6 +103,7 @@ function readQuota(command, { signal, timeoutMs = 30000, args = ['app-server', '
           account = msg.result?.account;
           if (!account) return finish(new MeterError('LOGIN_REQUIRED', '请先在 Codex 中使用 ChatGPT 账号登录，再刷新额度。'));
           if (account.type !== 'chatgpt') return finish(new MeterError('AUTH_UNSUPPORTED', '当前为 API Key 或其他登录方式；此工具读取 ChatGPT 套餐额度，请切换 ChatGPT 登录。'));
+          onAccount?.(account);
           phase = 'limits'; send({ id: 3, method: 'account/rateLimits/read' });
         } else if (msg.id === 3 && phase === 'limits') {
           if (!msg.result || (!msg.result.rateLimits && !msg.result.rateLimitsByLimitId)) return finish(new MeterError('INVALID_RESPONSE', '服务端没有返回可识别的额度数据。'));

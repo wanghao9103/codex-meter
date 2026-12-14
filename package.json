@@ -1,6 +1,6 @@
 {
   "name": "codex-meter",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Codex quota monitor with reset countdowns and a system tray",
   "author": "Codex Meter contributors",
   "license": "MIT",

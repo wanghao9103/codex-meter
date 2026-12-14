@@ -1,6 +1,6 @@
 # Codex Meter
 
-一个用于 Ubuntu 和 Windows 的本地 Codex 额度桌面工具。0.2.4 默认显示极简暗色悬浮小工具，直接展示剩余额度、重置时刻和细进度条，启动即可看见，无需点击托盘。支持拖动、置顶、详细面板和自动刷新。界面为中文。
+一个用于 Ubuntu 和 Windows 的本地 Codex 额度桌面工具。0.2.5 默认显示极简暗色悬浮小工具，直接展示剩余额度、重置时刻和细进度条，启动即可看见，无需点击托盘。支持拖动、置顶、详细面板和自动刷新。界面为中文。
 
 ![Codex Meter 深色悬浮窗，合成额度示例](docs/screenshots/widget-selected.png)
 
@@ -81,3 +81,11 @@ Windows 10/11 x64、Ubuntu 22.04+ 为设计目标，实际验证范围见 [验�
 - [electron-builder：多平台构建](https://www.electron.build/v26/docs/multi-platform-build/)
 
 额度查询使用本机 Codex 的登录状态，无需向本项目提供账号信息。
+
+## Linux 可选周额度监控（0.2.5）
+
+桌面程序仅查询额度。另附的 `resources/weekly/scripts/weekly-watch.cjs` 需要单独启用，**会发送真实请求并消耗额度**。它使用 ChatGPT 登录的 Codex CLI（默认 `~/.local/bin/codex`，可用 `CODEX_METER_CLI` 指定路径），与桌面设置独立。
+
+使用 Node.js 24 在私有、持久的工作目录运行该脚本，每次检查一次。可用 systemd 用户级 oneshot 服务配合 `OnUnitInactiveSec=3min` 定时器调度，不要并发运行。脚本在工作目录的 weekly.json 保存账号邮箱摘要、用量和重置时间。首次只记录基线。用量归零或已知窗口到期后显示满额时，二次查询确认，再通过临时只读会话请求回复 OK。切换账号会停止本次检查。请求提交前保存状态以防重复，失败时请检查服务日志。
+
+取整、休眠和两次检查间的其他请求可能导致漏判。无法区分手动和平台重置，也不保证请求会启动新周期。
