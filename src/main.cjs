@@ -99,7 +99,7 @@ function fitWidgetToQuota() {
   const bucket = state.snapshot?.buckets.find(item => item.id === 'codex') || state.snapshot?.buckets[0];
   const windows = bucket?.windows || [];
   const count = Number(windows.some(item => item.kind === 'weekly')) + Number(windows.some(item => item.kind !== 'weekly'));
-  const height = count > 1 ? 136 : 80;
+  const height = count > 1 ? 188 : 108;
   const bounds = widget.getBounds();
   if (bounds.width === 248 && bounds.height === height) return;
   const area = screen.getDisplayMatching(bounds).workArea;
@@ -245,7 +245,7 @@ async function start() {
     event.preventDefault();
     hideWindow();
   });
-  widget = new BrowserWindow({ width: 248, height: 80, show: false, frame: false, transparent: true, backgroundColor: '#00000000',
+  widget = new BrowserWindow({ width: 248, height: 108, show: false, frame: false, transparent: true, backgroundColor: '#00000000',
     title: 'Codex Meter · 悬浮额度', icon: asset('icon.png'), resizable: false, minimizable: false, maximizable: false,
     fullscreenable: false, alwaysOnTop: true, skipTaskbar: true, hasShadow: false,
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false } });

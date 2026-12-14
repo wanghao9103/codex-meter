@@ -10,17 +10,17 @@
     <div class="readings">
       <section class="quota-group" id="short-group" hidden>
         <div class="quota-head"><span class="label" id="short-label">短期剩余</span><strong id="short-value">—</strong></div>
-        <div class="reset-line" id="short-reset">正在同步</div>
         <div class="quota-bar" id="short-bar" role="progressbar" aria-label="短周期剩余额度" aria-valuemin="0" aria-valuemax="100"><div class="quota-fill" id="short-fill"></div></div>
+        <div class="timing"><span class="countdown" id="short-left"></span><div class="reset-line" id="short-reset">正在同步</div></div>
       </section>
       <section class="quota-group" id="weekly-group" hidden>
-        <div class="quota-head"><span class="label">周剩余</span><strong id="weekly-value">—</strong></div>
-        <div class="reset-line" id="reset">正在同步</div>
-        <div class="quota-bar" id="weekly-bar" role="progressbar" aria-label="周剩余额度" aria-valuemin="0" aria-valuemax="100"><div class="quota-fill" id="weekly-fill"></div></div>
+        <div class="quota-head"><span class="label">周额度剩余</span><strong id="weekly-value">—</strong></div>
+        <div class="quota-bar" id="weekly-bar" role="progressbar" aria-label="周额度剩余" aria-valuemin="0" aria-valuemax="100"><div class="quota-fill" id="weekly-fill"></div></div>
+        <div class="timing"><span class="countdown" id="weekly-left"></span><div class="reset-line" id="reset">正在同步</div></div>
       </section>
       <div id="empty-state" role="status"><div id="empty-title">正在连接</div><div id="empty-hint">正在读取 Codex 额度</div></div>
     </div>
   </main>
-  <script src="widget.js"></script>
+  <script src="pace.js"></script><script src="widget.js"></script>
 </body>
 </html>

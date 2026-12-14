@@ -41,7 +41,7 @@ async function assertQuotaRow(page, name, remaining) {
 }
 
 async function assertWidgetLayout(page, widgetState, visibleGroups) {
-  const expectedHeight = visibleGroups === 2 ? 136 : 80;
+  const expectedHeight = visibleGroups === 2 ? 188 : 108;
   const state = await until(async () => {
     const current = await widgetState();
     return current.bounds.width === 248 && current.bounds.height === expectedHeight ? current : false;
@@ -49,7 +49,7 @@ async function assertWidgetLayout(page, widgetState, visibleGroups) {
   const body = await page.locator('.quota-widget').boundingBox();
   assert.ok(body);
   assert.equal(body.width, 232);
-  assert.equal(body.height, visibleGroups === 2 ? 116 : 60);
+  assert.equal(body.height, visibleGroups === 2 ? 168 : 88);
   assert.equal(await page.locator('.quota-group:visible').count(), visibleGroups);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight), true);
   return state;
@@ -211,7 +211,7 @@ finally:
       return n.mapState === 'IsViewable' && n.above && n.sticky && n.allWorkspaces ? n : false;
     }, 'native mapped, above and sticky');
     results.push('旧配置 startHidden=true 时仍自动显示悬浮窗，主面板保持隐藏');
-    results.push('原生 X11 IsViewable / ABOVE / STICKY / 全工作区均通过，双额度248×136、主体232×116且位于工作区内');
+    results.push('原生 X11 IsViewable / ABOVE / STICKY / 全工作区均通过，双额度248×188、主体232×168且位于工作区内');
     assert.equal(await widgetPage.evaluate(() => typeof window.require), 'undefined');
     assert.equal(await widgetPage.evaluate(() => typeof window.process), 'undefined');
     assert.equal(await widgetPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight), true);
@@ -307,7 +307,7 @@ finally:
     await assertQuotaRow(widgetPage, 'weekly', 72);
     await assertResetTimes(widgetPage);
     opacityChecks.push(await captureOpaqueWidget(app, widgetPage, 'widget-weekly.png'));
-    results.push('仅周额度缩为248×80、主体232×60；短周期整组隐藏且无aria数值，不展示缺失占位或伪造0%');
+    results.push('仅周额度缩为248×108、主体232×88；短周期整组隐藏且无aria数值，不展示缺失占位或伪造0%');
 
     await app.evaluate(() => { process.env.METER_FIXTURE_MODE = 'logged-out'; });
     await widgetPage.evaluate(() => window.meter.refresh());

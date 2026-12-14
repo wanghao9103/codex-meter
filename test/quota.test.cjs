@@ -31,3 +31,14 @@ test('expired reset does not invent refreshed quota', () => {
   assert.equal(formatCountdown(60001, 1000), '1 分钟');
   assert.equal(formatCountdown(90000000, 0), '1 天 1 小时');
 });
+
+test('widget countdown uses elapsed duration and hides invalid pace markers', () => {
+  const pace = require('../src/pace.js');
+  const at = minutes => pace({minutes:10080, resetsAt:minutes*60000},0);
+  assert.deepEqual(at(5040), {label:'3天12小时',marker:50});
+  assert.equal(at(1439).label,'23小时59分');
+  assert.equal(at(0.5).label,'不足1分钟');
+  assert.equal(at(0),null);
+  assert.equal(at(10081).marker,null);
+  assert.equal(pace({}),null);
+});

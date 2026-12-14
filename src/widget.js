@@ -58,6 +58,14 @@ function tick() {
   if (!state) return;
   const windows = quotaWindows();
   for (const [id, value] of [['reset', windows.find(item => item.kind === 'weekly')], ['short-reset', windows.find(item => item.kind !== 'weekly')]]) {
+    const name = id === 'reset' ? 'weekly' : 'short';
+    const pace = state.error ? null : quotaPace(value);
+    const bar = $(name + '-bar');
+    const marker = pace?.marker;
+    $(name + '-left').textContent = pace ? '还剩 ' + pace.label : '';
+    bar.classList.toggle('paced', marker != null);
+    if (marker != null) bar.style.setProperty('--pace', marker + '%');
+    bar.title = marker == null ? '' : '刻度表示本周期剩余时间 ' + Math.round(marker) + '%，色条超过刻度表示用量低于均匀进度';
     $(id).title = value?.resetsAt ? new Date(value.resetsAt).toLocaleString() : '';
     $(id).textContent = state.error && value ? '刷新失败 · 上次数据' : value ? resetText(value.resetsAt) : '未提供';
   }
